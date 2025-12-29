@@ -1,0 +1,46 @@
+@model PlantToxicityApp.Models.PlantPrediction
+
+@{
+    ViewData["Title"] = "Analysis Result";
+}
+
+<div class="card" style="max-width: 800px; margin: 2rem auto;">
+    <h2 style="color: var(--primary-green); margin-bottom: 1.5rem;">Analysis Results for "@ViewBag.Name"</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; text-align: center; margin-bottom: 2rem;">
+        <div class="card" style="padding: 1rem;">
+            <h4>Dogs</h4>
+            <span class="status-badge @(Model.IsToxicDog ? "status-toxic" : "status-nontoxic")">
+                @(Model.IsToxicDog ? "Toxic" : "Safe")
+            </span>
+        </div>
+        <div class="card" style="padding: 1rem;">
+            <h4>Cats</h4>
+            <span class="status-badge @(Model.IsToxicCat ? "status-toxic" : "status-nontoxic")">
+                @(Model.IsToxicCat ? "Toxic" : "Safe")
+            </span>
+        </div>
+        <div class="card" style="padding: 1rem;">
+            <h4>Horses</h4>
+            <span class="status-badge @(Model.IsToxicHorse ? "status-toxic" : "status-nontoxic")">
+                @(Model.IsToxicHorse ? "Toxic" : "Safe")
+            </span>
+        </div>
+    </div>
+
+    <div style="background: rgba(0,0,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;">
+        <p><strong>Family:</strong> @ViewBag.Family</p>
+        <p><strong>Description:</strong> @ViewBag.Symptoms</p>
+    </div>
+
+    <div style="display: flex; gap: 1rem;">
+        <form asp-action="Save" method="post" style="flex: 1;">
+            <input type="hidden" name="name" value="@ViewBag.Name" />
+            <input type="hidden" name="isToxicDog" value="@Model.IsToxicDog.ToString()" />
+            <input type="hidden" name="isToxicCat" value="@Model.IsToxicCat.ToString()" />
+            <input type="hidden" name="isToxicHorse" value="@Model.IsToxicHorse.ToString()" />
+            <button type="submit" class="btn" style="width: 100%;">Save to Favorites</button>
+        </form>
+        <a asp-action="Index" class="btn" style="background: #9ca3af; flex: 1; text-align: center;">Analyze Another</a>
+    </div>
+</div>

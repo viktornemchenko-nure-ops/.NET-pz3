@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FloraSafe</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a asp-area="" asp-controller="Home" asp-action="Index" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-green); text-decoration: none;">FloraSafe</a>
+            </div>
+            <div class="nav-links">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Classifier" asp-action="Index">Analyze Plant</a>
+                <a asp-controller="Catalog" asp-action="Index">Catalog</a>
+                <a asp-controller="Classifier" asp-action="Saved">Saved</a>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: #6b7280; font-size: 0.875rem;">
+        &copy; 2025 - FloraSafe - University Project
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

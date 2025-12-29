@@ -1,0 +1,35 @@
+@model List<PlantToxicityApp.Models.PlantData>
+
+@{
+    ViewData["Title"] = "Plant Catalog";
+}
+
+<div class="hero" style="padding: 2rem 0;">
+    <h1>Plant Catalog</h1>
+    <p>Browse our database of @Model.Count plants and their toxicity levels.</p>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <form method="get" style="display: flex; gap: 1rem;">
+        <input type="text" name="search" placeholder="Search by name..." value="@Context.Request.Query["search"]" style="flex: 1;" />
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="grid">
+    @foreach (var plant in Model)
+    {
+        <div class="card" style="padding: 1.5rem;">
+            <h3 style="margin-top: 0; color: var(--primary-green);">@plant.Name</h3>
+            <p style="font-style: italic; color: #6b7280; font-size: 0.9rem;">@plant.ScientificName (@plant.Family)</p>
+            
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <span class="status-badge @(plant.ToxicityDog.ToLower() == "toxic" ? "status-toxic" : "status-nontoxic")">Dog</span>
+                <span class="status-badge @(plant.ToxicityCat.ToLower() == "toxic" ? "status-toxic" : "status-nontoxic")">Cat</span>
+                <span class="status-badge @(plant.ToxicityHorse.ToLower() == "toxic" ? "status-toxic" : "status-nontoxic")">Horse</span>
+            </div>
+            
+            <p style="margin-top: 1rem; font-size: 0.85rem;"><strong>Symptoms:</strong> @plant.Symptoms</p>
+        </div>
+    }
+</div>

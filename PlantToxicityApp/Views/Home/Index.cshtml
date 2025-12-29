@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="hero">
+    <h1>Keep Your Pets Safe</h1>
+    <p>Advanced plant toxicity detection powered by machine learning and ASPCA expertise.</p>
+    <div style="margin-top: 2rem;">
+        <a asp-controller="Classifier" asp-action="Index" class="btn">Analyze a Plant</a>
+        <a asp-controller="Catalog" asp-action="Index" class="btn" style="background: transparent; color: var(--primary-green); border: 2px solid var(--primary-green); margin-left: 1rem;">View Catalog</a>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>NLP Analysis</h3>
+        <p>Describe your plant, its symptoms, or scientific family to get a toxicity prediction.</p>
+    </div>
+    <div class="card">
+        <h3>Triple Protection</h3>
+        <p>Instant results for dogs, cats, and horses based on ASPCA data.</p>
+    </div>
+    <div class="card">
+        <h3>Save & Store</h3>
+        <p>Keep a list of plants you've analyzed during your session.</p>
+    </div>
+</div>

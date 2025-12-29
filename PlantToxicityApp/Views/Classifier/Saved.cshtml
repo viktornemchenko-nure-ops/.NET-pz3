@@ -1,0 +1,35 @@
+@model List<PlantToxicityApp.Models.SavedPlant>
+
+@{
+    ViewData["Title"] = "Saved Plants";
+}
+
+<div class="hero" style="padding: 2rem 0;">
+    <h1>Saved Favorites</h1>
+    <p>Plants you've analyzed and saved during this session.</p>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <p style="color: #6b7280;">You haven't saved any plants yet.</p>
+        <a asp-action="Index" class="btn">Analyze Your First Plant</a>
+    </div>
+}
+else
+{
+    <div class="grid">
+        @foreach (var plant in Model)
+        {
+            <div class="card" style="padding: 1.5rem;">
+                <h3 style="margin-top: 0; color: var(--primary-green);">@plant.Name</h3>
+                
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <span class="status-badge @(plant.IsToxicDog ? "status-toxic" : "status-nontoxic")">Dog: @(plant.IsToxicDog ? "Toxic" : "Safe")</span>
+                    <span class="status-badge @(plant.IsToxicCat ? "status-toxic" : "status-nontoxic")">Cat: @(plant.IsToxicCat ? "Toxic" : "Safe")</span>
+                    <span class="status-badge @(plant.IsToxicHorse ? "status-toxic" : "status-nontoxic")">Horse: @(plant.IsToxicHorse ? "Toxic" : "Safe")</span>
+                </div>
+            </div>
+        }
+    </div>
+}
